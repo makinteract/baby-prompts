@@ -15,15 +15,15 @@ const res = await prompt('My name is Jon Snow.').pipe(invoke);
 
 // Simple prompt
 await prompt('What is my name?')
-  .then(withPreviousResponse(res))
-  .then(invoke)
-  .then(outputText)
-  .then(console.log); // "Jon Snow"
+  .pipe(withPreviousResponse(res))
+  .pipe(invoke)
+  .pipe(outputText)
+  .pipe(console.log); // "Jon Snow"
 
 // Chained prompts
 await promptChain(
-  prompt('What is my name?').then(withPreviousResponse(res)),
-  prompt('Add an emoji to my name.')
+  prompt('What is my name?').pipe(withPreviousResponse(res)),
+  prompt('Add an emoji to my name.'),
 )
-  .then(outputText)
-  .then(console.log); // "Jon Snow 🐺"
+  .pipe(outputText)
+  .pipe(console.log); // "Jon Snow 🐺"

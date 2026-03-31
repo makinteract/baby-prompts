@@ -97,7 +97,7 @@ If you prefer to _async/await_, here is the same code.
 
 ```js
 const result = await invoke(
-  prompt(developer('Be a funny assistant'), 'Tell me a joke')
+  prompt(developer('Be a funny assistant'), 'Tell me a joke'),
 );
 console.log(outputText(result)); // or result.output_text
 ```
@@ -117,7 +117,7 @@ prompt(
   assistant('What time is it, human?'),
   user('Where are you from?'),
   assistant('Where are you from, human?'),
-  user('What is your age?') // expected: "What is your age, human?"
+  user('What is your age?'), // expected: "What is your age, human?"
 )
   .pipe(invoke)
   .pipe(outputText)
@@ -134,7 +134,7 @@ With prompt chaining, you can chain the output of a prompt directly into the inp
 promptChain(
   prompt(user('What is 1+1?')),
   prompt(user('Say that without using numbers.')),
-  prompt(user('Add an emoji at the end.'))
+  prompt(user('Add an emoji at the end.')),
 )
   .pipe(outputText)
   .pipe(console.log);
@@ -180,7 +180,7 @@ const PeopleList = z.object({
 // prompt
 prompt(
   developer('You are a helpful assistant'), //
-  'Write a list of 10 people with name and age'
+  'Write a list of 10 people with name and age',
 )
   .pipe(withJsonFormatter(PeopleList)) // format the output
   .pipe(invoke)
@@ -202,18 +202,18 @@ const res = await prompt('My name is Jon Snow.').pipe(invoke);
 
 // Using a single prompt
 prompt('What is my name?')
-  .then(withPreviousResponse(res)) // pass in the previous response
-  .then(invoke)
-  .then(outputText)
-  .then(console.log); // "Jon Snow"
+  .pipe(withPreviousResponse(res)) // pass in the previous response
+  .pipe(invoke)
+  .pipe(outputText)
+  .pipe(console.log); // "Jon Snow"
 
 // Using a chain
 promptChain(
-  prompt('What is my name?').then(withPreviousResponse(res)), // pass in the previous response
-  prompt('Add an emoji to my name.')
+  prompt('What is my name?').pipe(withPreviousResponse(res)), // pass in the previous response
+  prompt('Add an emoji to my name.'),
 )
-  .then(outputText)
-  .then(console.log); // "Jon Snow 🐺"
+  .pipe(outputText)
+  .pipe(console.log); // "Jon Snow 🐺"
 ```
 
 Here the [full example](./examples/conversation.js).
